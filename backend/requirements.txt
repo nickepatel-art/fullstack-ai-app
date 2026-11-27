@@ -1,0 +1,7 @@
+flask==3.0.3
+flask-cors==4.0.1
+pymongo==4.7.3
+python-dotenv==1.0.1
+vaderSentiment==3.3.2
+Pillow>=11.0.0  # Use >=11 for Python 3.14 compatibility; pin when deploying
+gunicorn==22.0.0

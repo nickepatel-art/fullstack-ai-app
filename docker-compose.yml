@@ -1,0 +1,54 @@
+# ============================================================
+# docker-compose.yml  –  Orchestrates all three services
+# ============================================================
+# Run everything with:   docker-compose up --build
+# Stop everything with:  docker-compose down
+# ============================================================
+
+version: "3.9"
+
+services:
+
+  # ---- MongoDB database ----
+  mongodb:
+    image: mongo:7.0
+    container_name: ai_mongodb
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db          # persist data between restarts
+    environment:
+      MONGO_INITDB_DATABASE: ai_fullstack
+
+  # ---- Flask backend ----
+  backend:
+    build: ./backend
+    container_name: ai_backend
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    depends_on:
+      - mongodb
+    environment:
+      MONGO_URI: mongodb://mongodb:27017/   # uses the Docker service name
+      DB_NAME: ai_fullstack
+      FLASK_DEBUG: "false"
+      CORS_ORIGINS: http://localhost:5173
+    # Load secrets from a .env file that is NOT committed to Git
+    env_file:
+      - ./backend/.env
+
+  # ---- React frontend ----
+  frontend:
+    build: ./frontend
+    container_name: ai_frontend
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  mongo_data:
+

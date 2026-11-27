@@ -1,0 +1,24 @@
+# Root-level .gitignore
+# Prevents sensitive files and large generated folders from being committed.
+
+# Node.js dependencies (run: npm install to restore)
+frontend/node_modules/
+
+# Python virtual environment (run: pip install -r requirements.txt to restore)
+backend/venv/
+
+# Environment variables — NEVER commit these!
+backend/.env
+.env
+
+# Python cache
+**/__pycache__/
+**/*.pyc
+
+# Build output
+frontend/dist/
+
+# OS files
+.DS_Store
+Thumbs.db
+

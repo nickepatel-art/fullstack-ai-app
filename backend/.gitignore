@@ -1,0 +1,26 @@
+# ---- Files Git should NEVER track ----
+
+# Environment variables (contain secrets)
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Uploaded images (temporary)
+uploads/
+
+# IDE files
+.vscode/
+.idea/
+
